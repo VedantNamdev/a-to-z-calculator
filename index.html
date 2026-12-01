@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="A to Z Super Calculator: everyday math, conversions, finance, dates, and health tools.">
+  <title>A to Z Super Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="A to Z Calculator home"><span class="brand-icon">A</span><span>A to Z <b>Calculator</b></span></a>
+      <div class="nav-caption">CALCULATOR MENU</div>
+      <nav id="category-nav" aria-label="Calculator categories">
+        <button class="nav-link active" data-category="All"><span>▦</span> All calculators <i>12</i></button>
+        <button class="nav-link" data-category="Math"><span>∑</span> Math &amp; science</button>
+        <button class="nav-link" data-category="Conversion"><span>⇄</span> Converters</button>
+        <button class="nav-link" data-category="Finance"><span>↗</span> Finance &amp; shopping</button>
+        <button class="nav-link" data-category="Date"><span>◷</span> Date &amp; time</button>
+        <button class="nav-link" data-category="Health"><span>♡</span> Health &amp; fitness</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="privacy-card">
+        <span class="privacy-icon">✦</span>
+        <strong>Your numbers stay yours</strong>
+        <p>Calculations happen in your browser. Recent results are saved on this device only.</p>
+      </section>
+      <div class="sidebar-foot"><span class="online-dot"></span> Ready when you are</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><a class="back-link" id="back-to-calculators" href="./index.html" hidden>← All calculators</a>Workspace <span>/</span> <strong id="crumb-category">All calculators</strong></div>
+        <div class="top-actions">
+          <label class="search"><span>⌕</span><input id="search-input" type="search" placeholder="Search calculators..." aria-label="Search calculators"><kbd>Ctrl K</kbd></label>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme"><span id="theme-icon">☾</span></button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY TOOLKIT</div>
+          <h1>Every answer,<br><em>one place.</em></h1>
+          <p>From quick sums to big decisions. Find a calculator, enter your numbers, and get a clear answer.</p>
+          <a class="hero-link" href="#calculators">Explore calculators <span>↓</span></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+          <div class="float-star star-a">✳</div><div class="float-star star-b">✦</div>
+          <div class="visual-card">
+            <div class="visual-card-head">QUICK CONVERSION <span>···</span></div>
+            <div class="visual-number">2.54 <small>cm</small></div>
+            <div class="visual-arrow">↕</div>
+            <div class="visual-number secondary">1 <small>inch</small></div>
+            <div class="visual-foot"><span class="online-dot"></span> That was easy</div>
+          </div>
+        </div>
+        <div class="hero-stat"><strong>12</strong><span>useful tools<br>one simple place</span></div>
+      </section>
+
+      <section class="catalog" id="calculators">
+        <div class="section-head">
+          <div><div class="eyebrow">PICK A TOOL</div><h2 id="section-title">What are we figuring out?</h2></div>
+          <span id="tool-count" class="tool-count">12 calculators</span>
+        </div>
+        <div class="tool-grid" id="tool-grid"></div>
+        <div class="no-results" id="no-results" hidden>No calculators found. Try a different search.</div>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+        <div class="workspace-head">
+          <div><div class="eyebrow" id="active-category">CALCULATOR</div><h2 id="active-title">Calculator</h2></div>
+          <button class="icon-button" id="close-workspace" type="button" aria-label="Close calculator">×</button>
+        </div>
+        <div id="calculator-root"></div>
+      </section>
+
+      <footer class="footer"><strong>A to Z <span>Calculator</span></strong><span>Simple tools. Clear answers.</span><span>Made for everyday ✳</span></footer>
+    </main>
+
+    <aside class="history-sidebar">
+      <div class="history-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent calculations</h2></div><button id="clear-history" class="text-button" type="button">Clear</button></div>
+      <div class="history-list" id="history-list"></div>
+      <div class="history-empty" id="history-empty"><span>↗</span><strong>Your history lives here</strong><p>Run a calculation and it will show up here for next time.</p></div>
+      <div class="history-note"><span>◉</span> Stored locally on this device</div>
+    </aside>
+  </div>
+</body>
+</html>
